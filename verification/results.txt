@@ -1,0 +1,40 @@
+=== verify-base-determinant.js ===
+{ n: 122, det: 47 }
+=== verify-lift-determinants.js ===
+{
+  ans: 34,
+  firstRows: [ [ 50, 55 ], [ 15, 32 ], [ 10, 25 ], [ 46, 29 ] ],
+  d: 43,
+  B: [ 12, 26 ]
+}
+=== verify-lift-independent.js ===
+{
+  product: 34,
+  aug: [ [ 50, 55 ], [ 15, 32 ] ],
+  augdet: 43,
+  high: [ 12, 26 ],
+  zeroCharacter: [ [ 0, 0 ], [ 0, 0 ] ]
+}
+=== verify-positive-loops.js ===
+{ size: 122, det: 47 }
+{
+  precision: 1,
+  positiveWords: 122,
+  targets: 2,
+  phaseReturn: true,
+  deltaMatch: true
+}
+{
+  precision: 2,
+  positiveWords: 122,
+  targets: 2,
+  phaseReturn: true,
+  deltaMatch: true
+}
+{
+  precision: 3,
+  positiveWords: 122,
+  targets: 2,
+  phaseReturn: true,
+  deltaMatch: true
+}

@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathcal R}
+\title{Farey Steering of Hecke--Mahler Baselines:\\Joint Jet Control and Continued-Fraction Frequencies}
+\author{Attention Mathematics Research Institute\\Zhang Xun, project initiator and maintainer (not a mathematical author)}
+\date{AMI-010, research report v1.0 --- not externally peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+At the two rational points $2/11$ and $3/11$, we construct positive Farey words that prescribe arbitrary simultaneous finite Hasse jets of rational Hecke--Mahler baselines modulo every power of $61$. The proof uses exactly closed phase loops and a unit-exponent group algebra to lift a finite determinant calculation to all finite orders. The same orbit gives repeated hits with arbitrarily large successor partial quotients for every disjunctive continued fraction, and exact frequencies for every continued-fraction-normal slope. The objects being steered are rational baselines of convergents, not the irrational-slope series interpreted at $61$-adic units.
+\end{abstract}
+
+\section{Statements}
+Write $p=61$ and $z_1=2/11,z_2=3/11$. For $r\in[0,1]\cap\mathbb Q$ let
+$F_r(X)=\sum_{k\ge1}\lfloor kr\rfloor X^k$, a rational function. At a point $z_i$ we use the coefficient vector through degree $m$ after $X=z_i(1+t)$, whenever it is $p$-integral. Ordinary Hasse coordinates in $X-z_i$ differ by a diagonal unit scaling. A denominator $q$ is \emph{eligible} if $20,30$ both fail to divide $q$.
+
+\begin{theorem}[Finite steering]\label{thm:steer}
+For every $m\ge0$, $n\ge1$, and pair of target jets modulo $p^n$, positive Farey refinement inside any real continued-fraction prefix interval produces an eligible lower rational endpoint with exactly the specified jets. It can be made a true lower convergent of an irrational in a smaller open interval, with its next partial quotient at least any prescribed integer $K$. Countably many finite requests can be realized on a subsequence for one irrational. There is no fixed initial residue restriction on the targets.
+\end{theorem}
+
+\begin{theorem}[Recurrence and frequency]\label{thm:freq}
+For every slope whose continued fraction contains all finite digit strings, each target from Theorem~\ref{thm:steer} occurs infinitely often at eligible lower convergents with following digit at least $K$. For every continued-fraction-normal slope, the limiting fraction among all lower convergents with this combined property is
+\[
+ \frac{139}{144}\,p^{-2n(m+1)}\,\frac{\log(1+1/K)}{\log 2}.
+\]
+Consequently it holds for Lebesgue-almost every slope. In particular, without a successor condition every target has relative frequency $p^{-2n(m+1)}$ among eligible lower convergents.
+\end{theorem}
+
+\section{Mechanical words and the closed loop}
+For a reduced $r=a/q$ let the length-$q$ lower mechanical word have digits $\lfloor kr\rfloor-\lfloor(k-1)r\rfloor$ for $1\le k\le q$. Encode a word as the affine map $(A,u)$ with $A=X^q$ and $u$ its polynomial of digits indexed from zero. Composition is
+\[
+ (A,u)(B,v)=(AB,u+Av),\qquad F_{a/q}=\frac{Xu}{(1-X)(1-A)}.
+\]
+For adjacent $a/q<b/s$ with $qb-as=1$, the mediant word is their concatenation. Indeed on the first $q$ positions the floor is unchanged from the lower endpoint, since the difference is at most $1/(q+s)<1/q$. At positions $q+j$ the floor is $a+\lfloor jb/s\rfloor$, since the displacement from $a+jb/s$ is $(1-j/s)/(q+s)\in[0,1/s)$. Thus the positive refinements are $\ell:(L,R)\mapsto(LR,R)$ and $r:(L,R)\mapsto(L,LR)$, starting with $(X,0),(X,1)$ for $0/1,1/1$. We apply words chronologically. Both moves preserve the affine commutator $R^{-1}LRL^{-1}$, whose translation at commuting phases is
+\[
+ g=\frac{(1-B)u+(A-1)v}{B}.
+\]
+
+Work at truncation $m\le p^h-1$ and modulus $p^n$. Put $T=60p^{n+h-1}$. At either point $X^T=1$: the $60$th power has constant $1$ modulo $p$, its $p^h$th power kills the nilpotent part there, and $n-1$ further $p$th powers lift the identity. This is a \emph{phase} period, not an asserted affine period. For integers $a,b$ prime to $60p$ use the positive word
+\[
+ r^{b-1}\ell^{(a-1)b^{-1}}r^{(1-b)a^{-1}}\ell^{1-a},
+ \tag{1}
+\]
+with exponents reduced to $[0,T-1]$. Its phase exponents follow $(1,1),(1,b),(a,b),(a,1),(1,1)$ modulo $T$. The residual orders of the two evaluation points are $30$ and $20$, so $1-X^a$ and $1-X^b$ are units. Put $R_j=(1-X^j)^{-1}$. The first run makes the right translation $X^{b-1}$; the second gives the left translation $X^{b-1}(X-X^a)R_b$. After the third run the right translation is
+$1+X^{b-1}(X-X^a)R_b(1-X^{1-b})R_a$ and the last run leaves it unchanged. The commutator makes the left increment equal the right increment. Multiplying it by $X/(1-X)^2$ for the left baseline gives the closed-loop increment
+\[
+ \Delta_{a,b}=(R_1-R_a)(R_b-R_1). \tag{2}
+\]
+A state at equal phases $X$ with slots $u,v$ is a common translation-conjugate of the standard seed scaled by $v-u$, since $1-X$ is a unit. All word moves respect both operations. Thus (1) preserves $v-u$ and its increments add exactly when concatenated from the standard seed, in both coordinates together.
+
+\section{Full joint span in every finite order}
+Reduce modulo $p$ and set $U=1+t$, $N=p^h$. Work in $A_N=\Fp[U]/(U^N-1)$. Each coordinate has residual scalar $c=39$ or $28$. We prove by induction on $h$ that the paired increments (2) span $A_N^2$.
+
+\paragraph{Base case.}
+At $h=1$ take all $2\le a\le461$ prime to $3660$ with $b=7$, then $(11,11),(13,11)$. These are 122 rows. Expanding (2) in the ordered coefficient slots for $c=39,28$ gives determinant $47$ modulo $61$.
+
+\paragraph{Raw unit projection.}
+For $h\ge2$, project a pair of coefficients to the positions whose exponents are units modulo $N$. This projection of the raw resolvents $(1-c^eU^d)^{-1}$, for $e=1,7$ and all $d\in G=(\Z/N)^\times$, is a module over $\Fp[G]$, since changing $d$ permutes unit positions by multiplication. This is a module of \emph{raw preimages}, not a claim about multiplication in the actual loop span. The group splits into its tame factor $\Fp^\times$ and principal cyclic factor generated by $1+p$. Each tame-character block has ring $\Fp[\xi]/(\xi^{p^{h-1}})$, where $\xi$ is the principal generator minus one. The constant principal moments in tame exponent $j$ are
+\[
+ \frac{\sum_{r=1}^{60}r^j c^{er}}{1-c^e}.
+\]
+Indeed $(1-c^eU)^{-1}=(1-c^e)^{-1}\sum_{k=0}^{N-1}c^{ek}U^k$; aggregating $k=r\pmod p$ uses a geometric sum of $p^{h-1}$ terms equal to one. For $1\le j\le59$ the product of the two-by-two determinants, with rows $e=1,7$ and columns the two points, is $34$ modulo $p$, so each such block is generated. In the trivial tame block both constants vanish. Its first principal moments, checked at $p^2$ and unchanged by projection from higher powers, are $(50,55),(15,32)$, determinant $43$. For reproducibility, for a unit $k$ at level $p^2$ with $r=k\bmod p$ its principal index is $(k-r^p)/(pr)$ modulo $p$; multiply by the raw coefficient and sum. After dividing these two vectors by $\xi$ the coefficient matrix has invertible constant determinant, hence they generate the principal augmentation ideal in both coordinates. Combining the character blocks, the raw span contains each coordinate's full unit-exponent augmentation ideal independently of the other.
+
+\paragraph{From raw preimages to positive words.}
+Let $L=N/p$ and $\sigma(U)=U^{1+L}$. It fixes $t^p$ and all nonunit monomials in $A_N$. For any $0\le i<(N-L)/p$ and $r=2,\ldots,60$, take a raw preimage with unit projection $t^{pi}(U^r-U)$ in one coordinate and zero in the other. This vector is in the augmentation ideal: its exponents are units, and its coefficient sum is zero. Then $\sigma-1$ annihilates the other coordinate exactly and in the selected coordinate gives
+\[
+ t^{L+pi}(rU^r-U)\pmod{t^{2L+pi}}.
+\]
+Here Frobenius gives $U^L=1+t^L$. Multiplication by $G_b=R_b-R_1$ \emph{after} $\sigma-1$ is realized on each raw term by a difference of genuine closed increments (2): choose the original and shifted exponents by CRT modulo $60$ and $N$, keeping phase $e$ and changing exponent $d$ to $(1+L)d$. Both choices are prime to $60p$. For the selected coordinate the 59 vectors for $b=7,r=2,\ldots,60$, together with $b=11,r=2,3$, have determinants respectively $12$ and $26$ for $c=39,28$ through degree 60. These are the determinants of the coefficient rows of $G_b(rU^r-U)$. Since $L\ge p$, the error starts in a strictly later block. All successive 61-coefficient blocks starting at $L$ are therefore filled independently in either coordinate by triangular elimination. The quotient to order $L-1$ is filled by induction, since every lower-level loop has the same candidate pair at higher order. This proves full span.
+
+For any requested truncation choose $h$ with $p^h>m$. A finite unit minor over $\Fp$ lifts modulo every $p^n$; hence choose nonnegative multiplicities below $p^n$ for a basis of $2(m+1)$ joint increments. From the seed this uses fewer than $8(m+1)T p^n$ positive letter steps (each loop has four runs shorter than $T$). This counts only programming, not restoration of a real prefix. The determinant checks certify finite inputs to a proof; they are not an exhaustive orbit computation.
+
+\section{From a finite orbit to convergents}
+All affine transitions are permutations on the finite simultaneous state space with invertible phases. Consequently any inverse word has a positive representative \emph{there}, by taking finite positive powers of the generators. Starting inside an arbitrary real prefix, restore the modular seed using such a word. This does not restore the old real interval: all actual words refine it. Program the target by the loops. The lower endpoint has eligible denominator, since its returned phases are $X$ at both points. Keep the lower endpoint $a/q$ fixed and repeatedly move the opposite one, whose denominators become $s+T'q$ after $T'$ updates. Every resulting slope lies within $1/[q(s+T'q)]$ of the lower endpoint. By Legendre's criterion it is a convergent for sufficiently large $T'$, and the continued-fraction error inequalities force arbitrarily large successor denominator ratio and hence digit. The endpoint baseline is unchanged. Before the next programming stage strictly move both endpoints inward, then restore merely the modular state and repeat. One can choose nested intervals with lengths tending to zero. Their limit is irrational because the endpoint denominators diverge and a rational strictly between adjacent endpoints has denominator at least their sum. This proves Theorem~\ref{thm:steer}.
+
+\section{Finite-state recurrence and frequencies}
+After the first two digits the chronological word from $0/1,1/1$ is $r^{a_1-1}\ell^{a_2}$; the lower even convergent is the left endpoint. Every later pair updates by $r^{a_{2k+1}}\ell^{a_{2k+2}}$. Let $\Omega$ be the finite orbit of the simultaneous affine seed. Positive pairs generate the same permutation orbit, since either factor can be made the identity by using a sufficiently large positive power. A lower-endpoint target involves the left baseline, not the mediant.
+
+At eligible phases the commutator determines the fibre up to a unique simultaneous translation at each point: $1-A$ is a unit and the common translation is $\Delta u/(1-A)$. All such pairs of translations occur, by steering at the seed and equivariant transport by any word. The left baseline changes by the unit $X/(1-X)$ times this translation. Uniform counting measure on $\Omega$ therefore gives a uniform output conditional on any eligible phase pair. The tame constants determine the pair of denominators modulo $60$. The projection is equivariant onto the primitive pairs, a transitive orbit of the two shears: over each local factor $\Z/4,\Z/3,\Z/5$ a primitive pair has one unit slot and elementary shears take it to $(1,0)$; use CRT on shear parameters. Equivariance makes this projection uniform. For a primitive pair modulo $\ell^b$, the chance that the first slot is divisible by $\ell^a$ is $\ell^{1-a}/(\ell+1)$ for $1\le a\le b$. Thus the exclusion probabilities for $20,30,60$ are $1/36,1/72,1/144$, and the eligible proportion is $139/144$.
+
+For deterministic disjunctivity use a universal finite hitting word: enumerate the finite input states and, for each, append to the current word an even steering block from that state's current image to the desired target, followed by the digit pair $K,1$. To accommodate the parity of an occurrence, use two copies separated by one digit; one copy begins at an even boundary. Every finite block in a disjunctive string occurs arbitrarily late (otherwise too few distinct finite extensions could occur). This proves the deterministic recurrence.
+
+For frequency, the square of the Gauss map with the finite permutation cocycle preserves Gauss measure times uniform counting measure. It is ergodic: an invariant set with a positive-measure section has even cylinders of relative density tending to one by the density theorem. The tail conditional distributions on cylinders have a uniform lower density bound relative to Gauss measure, from the inverse-branch derivative $(q_j+q_{j-1}y)^{-2}$. Thus some section in the finite set of destination states has full measure. Tail distributions on each cylinder are equivalent to Gauss measure; transitivity propagates fullness to every section. In stationary product measure, the next digit belongs to the base tail, whose probability of being at least $K$ is $\log(1+1/K)/\log2$. Combining this with eligible and conditional output counts gives the asserted frequency. This is \emph{not} an independence statement at each finite step from a fixed starting state.
+
+For an arbitrary CF-normal slope, the empirical tail laws converge weakly to Gauss measure: cylinder convergence gives coordinatewise tightness on the countable discrete product, and a summable choice of finite coordinate bounds gives joint tightness. The even and odd empirical sublaws are each dominated by twice the full empirical law of twice their length. Their subsequential limits are invariant under the squared shift and average to Gauss measure; ergodicity of the squared shift thus gives the same Gauss limit for each. Any lifted even empirical limit is invariant (the finite digit cocycle is locally constant) and projects to Gauss measure. It is dominated by $|\Omega|$ times the invariant product, since each section is bounded by its base projection. The latter product is ergodic, so the limit equals that product. The frequency event is clopen, giving the assertion for every normal slope. This argument also covers almost every slope by Gauss normality. It is an application of finite-extension normality ideas already present in Vandehey \cite{vandehey}; primitive denominator distribution has related precedents in Fisher--Schmidt \cite{fs}. Mere disjunctivity does not imply this frequency: enumerate all finite words and insert each after an all-one block of length at least its stage index times the total length of all words inserted so far (including the next word). This gives every word but zero density of non-one digits.
+
+\section*{Scope, verification, and contributions}
+The established conclusions are about modular control and frequencies of rational mechanical baselines. They neither assert convergence of the irrational-slope Hecke--Mahler series at $p$-adic units nor depend on a separate arithmetic independence argument. Christoffel word/matrix structures precede this work \cite{rs}. The preliminary novelty boundary is the concrete simultaneous closed-loop control, the arbitrary-jet lift and the consequent output-fibre formula; this is not a complete priority search. Exact scripts accompanying this report check the base determinant, four lift receipts and positive-word replays. The work received independent internal mathematical checks; it has not been externally peer reviewed or submitted. AI research agents developed the mathematics, wrote the proofs and exact verification scripts, and carried out independent internal mathematical checks. AI also assisted with manuscript drafting and technical release preparation. Zhang Xun is the human project initiator and maintainer, not a mathematical author. Neither a human nor an AI is listed as a mathematical author. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{vandehey} J. Vandehey, \emph{Non-trivial matrix actions preserve normality for continued fractions}, \href{https://arxiv.org/abs/1504.05121}{arXiv:1504.05121}, in particular Section 3.
+\bibitem{fs} A. M. Fisher and T. A. Schmidt, \emph{Distribution of approximants and geodesic flows}, \href{https://arxiv.org/abs/1208.0131}{arXiv:1208.0131}.
+\bibitem{rs} C. Reutenauer and J. Shallit, \emph{Christoffel matrices and Sturmian determinants}, \href{https://arxiv.org/abs/2409.09824}{arXiv:2409.09824}.
+\end{thebibliography}
+\end{document}
+
+

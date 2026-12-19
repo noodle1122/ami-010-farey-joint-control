@@ -1,0 +1,5 @@
+const p=61,K=61,mod=a=>(a%p+p)%p,I=Array.from({length:p},(_,a)=>Array.from({length:p},(_,i)=>i).find(i=>mod(i*a)===1)),pow=(a,n)=>{let y=1;while(n){if(n&1)y=mod(y*a);a=mod(a*a);n>>=1}return y};function coeff(a,d){let q=[mod(1-pow(a,d))],c=[I[q[0]]],b=1,z=pow(a,d);for(let j=1;j<K;j++){b=mod(b*(d-j+1)*I[j]);q.push(mod(-z*b));let s=0;for(let k=1;k<=j;k++)s=mod(s+q[k]*c[j-k]);c.push(mod(-s*c[0]));}return c}
+function col(z,a,b){let r=coeff(z,1),s=coeff(z,a),t=coeff(z,b);return r.map((_,j)=>mod(r.slice(0,j+1).reduce((acc,x,k)=>acc+(x-s[k])*(t[j-k]-r[j-k]),0)))}
+const pairs=[];for(let a=2;a<=461;a++)if(a%2&&a%3&&a%5&&a%61)pairs.push([a,7]);pairs.push([11,11],[13,11]);let rows=pairs.map(([a,b])=>[...col(39,a,b),...col(28,a,b)]),det=1;
+for(let k=0;k<rows.length;k++){let i=rows.findIndex((row,i)=>i>=k&&row[k]);if(i<0){det=0;break}if(i!==k){[rows[k],rows[i]]=[rows[i],rows[k]];det=mod(-det)}let x=rows[k][k];det=mod(det*x);let w=I[x];for(let i=k+1;i<rows.length;i++){let q=mod(rows[i][k]*w);for(let m=k;m<rows.length;m++)rows[i][m]=mod(rows[i][m]-q*rows[k][m]);}}
+if(pairs.length!==122||det!==47)throw Error('det');console.log({n:pairs.length,det});
